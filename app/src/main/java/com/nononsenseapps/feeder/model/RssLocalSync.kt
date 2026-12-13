@@ -469,6 +469,7 @@ class RssLocalSync(
                     // Update feed last so lastsync is only set after all items have been handled
                     // for the rare case that the job is cancelled prematurely
                     feedSql.title = feed.title ?: feedSql.title
+                    feed.description?.takeIf(String::isNotBlank)?.let { feedSql.description = it }
 
                     // Do not update feed url if auth or token params
                     if (urlHasNoAuthParams(feedSql.url) && urlHasNoQueryParams(feedSql.url)) {

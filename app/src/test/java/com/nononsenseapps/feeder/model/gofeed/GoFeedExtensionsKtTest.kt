@@ -37,6 +37,23 @@ class GoFeedExtensionsKtTest {
     }
 
     @Test
+    fun contentIncludesDescriptionBeforeEncodedContent() {
+        val item =
+            FeederGoItem(
+                goItem =
+                    makeGoItem(
+                        content = "<p>Full article</p>",
+                        description = "<p>Article summary</p>",
+                    ),
+                feedBaseUrl = baseUrl,
+                feedAuthor = null,
+            )
+
+        assertEquals("<p>Article summary</p>\n\n<p>Full article</p>", item.content)
+        assertEquals("Article summary\n\nFull article", item.plainContent)
+    }
+
+    @Test
     fun linkFallsBackToGuidWhenGuidIsUrl() {
         val item =
             FeederGoItem(

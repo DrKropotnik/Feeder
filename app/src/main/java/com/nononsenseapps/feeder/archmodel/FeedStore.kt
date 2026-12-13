@@ -53,6 +53,8 @@ class FeedStore(
 
     suspend fun getDisplayTitle(feedId: Long): String? = feedDao.getFeedTitle(feedId)?.displayTitle
 
+    fun getDescription(feedId: Long): Flow<String?> = feedDao.getFeedDescription(feedId)
+
     suspend fun renameTag(
         oldTag: String,
         newTag: String,

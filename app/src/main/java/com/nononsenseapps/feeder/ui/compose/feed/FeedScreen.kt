@@ -157,6 +157,7 @@ import com.nononsenseapps.feeder.ui.compose.utils.ImmutableHolder
 import com.nononsenseapps.feeder.ui.compose.utils.addMargin
 import com.nononsenseapps.feeder.ui.compose.utils.isCompactDevice
 import com.nononsenseapps.feeder.ui.compose.utils.onKeyEventLikeEscape
+import com.nononsenseapps.feeder.ui.text.HtmlToPlainTextConverter
 import com.nononsenseapps.feeder.util.ActivityLauncher
 import com.nononsenseapps.feeder.util.ToastMaker
 import com.nononsenseapps.feeder.util.logDebug
@@ -1228,11 +1229,17 @@ fun FeedScreen(
             rememberTopAppBarState()
         }
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior(topAppBarState)
+    val feedDescription =
+        remember(viewState.feedScreenTitle.description) {
+            viewState.feedScreenTitle.description?.let { HtmlToPlainTextConverter().convert(it) }
+        }
 
     Scaffold(
         topBar = {
             SensibleTopAppBar(
                 scrollBehavior = scrollBehavior,
+                subtitle =
+                    feedDescription.takeIf { viewState.feedScreenTitle.type == FeedType.FEED },
                 title =
                     when (viewState.feedScreenTitle.type) {
                         FeedType.FEED, FeedType.TAG -> viewState.feedScreenTitle.title

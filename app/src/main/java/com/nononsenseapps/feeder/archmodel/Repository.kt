@@ -548,7 +548,7 @@ class Repository(
     fun getScreenTitleForFeedOrTag(
         feedId: Long,
         tag: String,
-    ) = getUnreadCount(feedId, tag).mapLatest { unreadCount ->
+    ) = getUnreadCount(feedId, tag).combine(feedStore.getDescription(feedId)) { unreadCount, description ->
         ScreenTitle(
             title =
                 when {
@@ -556,6 +556,7 @@ class Repository(
                     tag.isNotBlank() -> tag
                     else -> null
                 },
+            description = description,
             type =
                 when (feedId) {
                     ID_UNSET -> FeedType.TAG
@@ -570,7 +571,7 @@ class Repository(
     @OptIn(ExperimentalCoroutinesApi::class)
     fun getScreenTitleForCurrentFeedOrTag(): Flow<ScreenTitle> =
         currentFeedAndTag.flatMapLatest { (feedId, tag) ->
-            getUnreadCount(feedId, tag).mapLatest { unreadCount ->
+            getUnreadCount(feedId, tag).combine(feedStore.getDescription(feedId)) { unreadCount, description ->
                 ScreenTitle(
                     title =
                         when {
@@ -578,6 +579,7 @@ class Repository(
                             tag.isNotBlank() -> tag
                             else -> null
                         },
+                    description = description,
                     type =
                         when {
                             tag.isNotBlank() -> FeedType.TAG
@@ -939,6 +941,7 @@ data class ScreenTitle(
     val title: String?,
     val type: FeedType,
     val unreadCount: Int,
+    val description: String? = null,
 )
 
 enum class FeedType {

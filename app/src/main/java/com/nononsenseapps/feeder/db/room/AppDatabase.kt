@@ -54,7 +54,7 @@ private const val LOG_TAG = "FEEDER_APPDB"
     views = [
         FeedsWithItemsForNavDrawer::class,
     ],
-    version = 41,
+    version = 42,
 )
 @TypeConverters(Converters::class)
 abstract class AppDatabase : RoomDatabase() {
@@ -140,6 +140,7 @@ fun getAllMigrations(di: DI) =
         MigrationFrom38To39,
         MigrationFrom39To40,
         MigrationFrom40To41,
+        MigrationFrom41To42,
     )
 
 /*
@@ -236,6 +237,16 @@ object MigrationFrom40To41 : Migration(40, 41) {
         db.execSQL(
             """
             ALTER TABLE feeds ADD COLUMN trust_all_certificates INTEGER NOT NULL DEFAULT 0
+            """.trimIndent(),
+        )
+    }
+}
+
+object MigrationFrom41To42 : Migration(41, 42) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL(
+            """
+            ALTER TABLE feeds ADD COLUMN description TEXT NOT NULL DEFAULT ''
             """.trimIndent(),
         )
     }

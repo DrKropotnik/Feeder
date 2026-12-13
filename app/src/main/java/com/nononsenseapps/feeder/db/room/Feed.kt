@@ -10,6 +10,7 @@ import com.nononsenseapps.feeder.db.COL_ALTERNATE_ID
 import com.nononsenseapps.feeder.db.COL_BLOCK_RULES
 import com.nononsenseapps.feeder.db.COL_CURRENTLY_SYNCING
 import com.nononsenseapps.feeder.db.COL_CUSTOM_TITLE
+import com.nononsenseapps.feeder.db.COL_DESCRIPTION
 import com.nononsenseapps.feeder.db.COL_FETCH_OG_IMAGES
 import com.nononsenseapps.feeder.db.COL_FULLTEXT_BY_DEFAULT
 import com.nononsenseapps.feeder.db.COL_ID
@@ -69,6 +70,7 @@ data class Feed
         @ColumnInfo(name = COL_BLOCK_RULES) var blockRules: String = "",
         @ColumnInfo(name = COL_ALLOW_RULES) var allowRules: String = "",
         @ColumnInfo(name = COL_TRUST_ALL_CERTIFICATES) var trustAllCertificates: Boolean = false,
+        @ColumnInfo(name = COL_DESCRIPTION) var description: String = "",
     ) {
         constructor() : this(id = ID_UNSET)
 

@@ -26,23 +26,23 @@ class FeederGoItem(
      * Potentially with HTML
      */
     val content: String by lazy {
-        sequence {
-            if (goItem.content?.isNotBlank() == true) {
-                yield(goItem.content)
-            }
-
-            if (goItem.description?.isNotBlank() == true) {
-                yield(goItem.description)
-            }
-
-            goItem.extensions?.entries?.forEach { (_, value) ->
-                value.entries.forEach { (_, value) ->
-                    value.forEach { extension ->
-                        recursiveExtensionMediaDescription(extension)
+        val itemContent =
+            listOfNotNull(
+                goItem.description?.takeIf(String::isNotBlank),
+                goItem.content?.takeIf(String::isNotBlank),
+            ).distinct()
+        val extensionContent =
+            sequence {
+                goItem.extensions?.entries?.forEach { (_, value) ->
+                    value.entries.forEach { (_, value) ->
+                        value.forEach { extension ->
+                            recursiveExtensionMediaDescription(extension)
+                        }
                     }
                 }
-            }
-        }.firstOrNull() ?: ""
+            }.firstOrNull()
+
+        (itemContent + listOfNotNull(extensionContent)).joinToString("\n\n")
     }
 
     val plainContent: String by lazy {

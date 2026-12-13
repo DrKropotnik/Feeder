@@ -1,5 +1,6 @@
 package com.nononsenseapps.feeder.ui.compose.theme
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
@@ -29,16 +30,30 @@ fun SensibleTopAppBar(
     navigationIcon: @Composable () -> Unit = {},
     actions: @Composable RowScope.() -> Unit = {},
     scrollBehavior: TopAppBarScrollBehavior? = null,
+    subtitle: String? = null,
 ) {
     TopAppBar(
         scrollBehavior = scrollBehavior,
         title = {
-            WithBidiDeterminedLayoutDirection(paragraph = title) {
-                Text(
-                    title,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
+            Column {
+                WithBidiDeterminedLayoutDirection(paragraph = title) {
+                    Text(
+                        title,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+                if (!subtitle.isNullOrBlank()) {
+                    WithBidiDeterminedLayoutDirection(paragraph = subtitle) {
+                        Text(
+                            subtitle,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
             }
         },
         navigationIcon = navigationIcon,

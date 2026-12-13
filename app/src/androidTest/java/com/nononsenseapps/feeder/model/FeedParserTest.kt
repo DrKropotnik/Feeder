@@ -1054,10 +1054,16 @@ class FeedParserTest : DIAware {
                     .parseFeedResponse(URL("https://www.bleepingcomputer.com/feed/"), rssBleepingComputer)
                     .getOrElse { throw it.throwable!! }
 
+            assertEquals("BleepingComputer - All Stories", feed.description)
+            assertEquals(
+                "SIM swappers have adapted their attacks to steal a target's phone number from an eSIM card, a rewritable SIM chip present on many recent smartphone models. [...]",
+                feed.items!!.first().content_text,
+            )
+
             // Thu, 14 Mar 2024 14:08:43 -0400"
             assertEquals(
                 "2024-03-14T18:08:43Z",
-                feed.items!!.first().date_published,
+                feed.items.first().date_published,
             )
         }
     }
